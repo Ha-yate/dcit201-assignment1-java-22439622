@@ -1,3 +1,5 @@
+// Mohammed Mubarak Abdul-Nasir, 22439622, Question 3 - Polymorphism
+
 public class PayrollTest {
     public static void main(String[] args) {
         Employee[] staff = new Employee[4];
