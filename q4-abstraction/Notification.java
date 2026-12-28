@@ -1,3 +1,5 @@
+// Mohammed Mubarak Abdul-Nasir, 22439622, Question 4 - Abstraction
+
 public abstract class Notification {
     private final String recipient;
     private final String message;
