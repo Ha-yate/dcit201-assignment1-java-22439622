@@ -91,12 +91,48 @@ Vehicle
 
 
 
-### Question 3 — Polymorphism
-[Write in your own words: which parts of your code show compile-time polymorphism (hint: overloaded methods) vs run-time polymorphism (hint: overridden methods called through a parent-type reference). Explain why each employee prints its correct role even though the array type is Employee[].]
+Question 3: Polymorphism (Staff Payroll)
+How to compile and run
+bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+Compile-time vs run-time polymorphism
 
-### Question 4 — Abstraction
-[Try `new Notification(...)` in a test's main method, paste the real compiler error, explain it. Explain why Notification is abstract while Schedulable is an interface.]
+Compile-time polymorphism — the two calculateBonus methods in Payroll are overloaded (calculateBonus(Employee e) and calculateBonus(Employee e, double percent)). The compiler decides which one to call based on the number of arguments supplied, at compile time.
 
-## AI Tool Usage
+Run-time polymorphism — calculatePay() and getRole() are overridden in each subclass (HourlyEmployee, CommissionEmployee, Intern). Employee.toString() calls calculatePay() and getRole() on this, and since these are non-final instance methods, Java resolves the actual method call at runtime based on the object's real class, not the variable's declared type.
 
-I used an AI assistant (Claude) to have Java OOP concepts explained to me, and explanations of what each method needed to do, and to help debug compiler errors in my code. I wrote all the actual class and test code myself.
+Why each employee prints the correct role even though the array type is Employee[]: the array's declared type only controls what the compiler allows you to call (type-checking) — it has no effect on what code actually runs. Java uses dynamic method dispatch: at runtime, the JVM looks at the real object behind each reference and invokes that object's own version of the method. So staff[1].getRole() returns "Hourly" even though staff is declared as Employee[], because the JVM is dispatching based on the actual object (a HourlyEmployee), not the array's type.
+
+Test coverage
+
+PayrollTest.java creates one of each employee type (Employee, HourlyEmployee, CommissionEmployee, Intern), prints each one via toString(), prints the total payroll, demonstrates both overloaded calculateBonus() methods on the same employee, and calls describe() on every employee to show the instanceof pattern matching in action.
+
+Question 4: Abstraction (Student Notification Service)
+How to compile and run
+bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+Trying to instantiate an abstract class
+
+Attempting new Notification("0244123456", "test") in main produces:
+
+NotificationTest.java:XX: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0244123456", "test");
+                          ^
+1 error
+
+This happens because Notification declares abstract methods (getChannel(), isValidRecipient(), getCost()) with no method bodies. If Java allowed an instance of Notification to be created, calling one of those methods would have no actual code to execute. The compiler therefore refuses to create an instance of any class with unimplemented abstract methods — only a subclass that provides concrete implementations for all of them can be instantiated.
+
+Why Notification is an abstract class but Schedulable is an interface
+
+Notification is an abstract class because its subclasses share real state (recipient, message) and a complete, reusable method (send(), declared final so it can't be overridden), while still leaving channel-specific behavior abstract. This fits an "is-a" relationship — every SmsNotification IS-A Notification.
+
+Schedulable is an interface because scheduling is an optional capability, not a core identity. PushNotification extends Notification but does not implement Schedulable, since push notifications can't be scheduled. Interfaces express a "can-do" capability that only some classes opt into, and since Java only supports single class inheritance, using an interface here keeps the design flexible without forcing every Notification subtype to support scheduling.
+
+Test coverage
+
+NotificationTest.java adds one of each notification type (SmsNotification, EmailNotification, PushNotification), one SMS with an invalid recipient (to show the failure case), and one SMS longer than 160 characters (to show multi-segment cost calculation). It then calls sendAll() (printing each result and the total cost of valid notifications) and scheduleAll() (scheduling only the valid, Schedulable notifications).
+I used an AI assistant (Claude) to have Java OOP concepts explained to me, to get explanations of what each method needed to do, and to help debug compiler errors in my code. I wrote all the actual class and test code myself.
