@@ -1,3 +1,4 @@
+// Mohammed Mubarak Abdul-Nasir, 22439622, Question 3 - Polymorphism
 public class Employee {
     private String name;
     private String staffId;
