@@ -1,3 +1,5 @@
+// Mohammed Mubarak Abdul-Nasir, 22439622, Question 3 - Polymorphism
+
 public class CommissionEmployee extends Employee {
     private double salesTotal;
     private double commissionRate;
