@@ -1,3 +1,5 @@
+// Mohammed Mubarak Abdul-Nasir, 22439622, Question 4 - Abstraction
+
 public class SmsNotification extends Notification implements Schedulable {
 
     public SmsNotification(String recipient, String message) {
