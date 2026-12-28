@@ -1,3 +1,5 @@
+// Mohammed Mubarak Abdul-Nasir, 22439622, Question 3 - Polymorphism
+
 public class Payroll {
 
     public static double totalPayroll(Employee[] staff) {
